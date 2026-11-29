@@ -80,3 +80,27 @@ _test_stems/
 
 # Embedded upstream repos vendored locally (not tracked as submodules)
 external/
+# --- Environment: never commit real values -----------------------------------
+.env
+.env.*
+!.env.example
+# --- Build output ------------------------------------------------------------
+dist/
+build/
+out/
+.turbo/
+coverage/
+target/
+.gradle/
+# --- Editor and OS -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+# --- Logs and local scratch --------------------------------------------------
+.copilot-tmp/
+.scratch/
