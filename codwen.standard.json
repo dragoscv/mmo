@@ -14,6 +14,36 @@
       "by": "Dragos Catalin Vladulescu",
       "at": "2026-11-29",
       "note": "pre-commit < 5 s (staged only), pre-push < 45 s (affected), CI PR < 3 min (warm), CI main < 10 min (cold allowed); see docs/performance.md"
+    },
+    "config.env-docs": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "Every variable the repository reads is listed by name in the root .env.example (173 names, names only, gathered by rg over the source on 2026-11-30), which points to the two detailed, commented lists apps/web/.env.example (the web app) and apps/gateway/.env.example (the MixAI Gateway). Variables provided by the platform (PORT) and CI-only names are intentionally absent. The web app validates its whole server environment once at boot with a zod schema in apps/web/src/lib/env.ts (baseSchema.safeParse(process.env), fail-fast in production, weak/placeholder secrets refused)."
+    },
+    "product.model-reviewed": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "codwen.platform.json reviewed against the repository on 2026-11-30. MixAI (ex MMO - Multi Media Organizer) is a self-hosted media suite: one MixAI Server (server/, Express 5 + Electron headless core, ADR-0002), the MixAI clients (apps/web Next 16 PWA, apps/mixai MixAI Decks Tauri, apps/live MixAI Live, apps/native Tauri + Capacitor, the tv-* shells, apps/extension MV3) and the MixAI Gateway (apps/gateway Hono 4). Public/private routes and the shared-path ownership come from apps/web/src/lib/host/products.ts (SHARED_PREFIXES, STUDIO_PREFIXES). Hosts and app ids come from docs/adr/0013-product-family-and-domains.md. Identity is Auth.js v5 (apps/web/src/auth.ts: Google and GitHub always, Apple env-gated on AUTH_APPLE_ID, Drizzle adapter, cookie scoped to .mixai.ro). Stores are read from the release-*.yml workflows. Roles and tenancy were left out: the project is self-hosted and per-user, and no role enum or tenant-isolation helper was found, so nothing was invented."
+    },
+    "test.coverage": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "Coverage is available but not a gate. @vitest/coverage-v8 ^5.0.1 is installed with a test:coverage script (vitest run --coverage) in apps/web and server. Unit suites live in apps/web, apps/live/desktop, packages/ui and server, each with its own vitest.config.ts; a root vitest.config.ts (added by this change) aggregates them into one command (pnpm exec vitest run). Tests run in CI (web-ci, server-ci, extension-ci, decks-ci, live-ci, listen-ci) and Playwright e2e lives in apps/web (apps/web/playwright.config.ts, pnpm -C apps/web e2e). No coverage threshold is enforced: a line-coverage percentage over the unit-testable helpers would measure trivia rather than the audio/media risk that matters here."
+    },
+    "legal.cookie-consent": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "No consent banner is required: the surface sets no non-essential or analytics cookies. The cookies in use are the Auth.js session cookie (httpOnly, SameSite=Lax, Secure, domain scoped to .mixai.ro - apps/web/src/lib/host/auth-cookies.ts) and functional preference cookies (mmo-locale; apps/web/src/actions/locale.ts and apps/web/src/lib/active-profile.ts), plus the theme blob kept in localStorage (mixai:prefs:v1). No analytics or tracking SDK is present (no PostHog/GA/Plausible/etc under apps/web). Error monitoring is Sentry (apps/web/src/lib/sentry.ts, apps/web/src/instrumentation.ts) and PII is env-gated via SENTRY_SEND_PII; Sentry sets no cookies by itself."
+    },
+    "legal.open-source-posture": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "Source-available and dual-licensed. The core - MMO Server (server/) and the web app (apps/web/) - is AGPL-3.0 (LICENSE; apps/web/package.json declares the SPDX id AGPL-3.0-or-later). The client SDK packages/sdk is MIT so third-party clients and plugins are unencumbered. A separate commercial licence (COMMERCIAL-LICENSE.md) covers the hosted MixAI cloud (mixai.ro) and Pro features. Decision record: docs/adr/0007-licensing-agpl-core-mit-sdk.md. Source is public at github.com/dragoscv/mmo and contributions are accepted under the same terms (CONTRIBUTING.md, added by this change). The names and logos MixAI and MMO Server are excluded from both licences (TRADEMARKS.md). DISCREPANCY the owner should reconcile: ADR-0007 and COMMERCIAL-LICENSE.md say AGPL-3.0-only while LICENSE and apps/web/package.json say or-later; the root manifest was set to AGPL-3.0-or-later to match the LICENSE text and the existing web manifest."
+    },
+    "release.surfaces": {
+      "by": "Codwen onboarding agent",
+      "at": "2026-11-30",
+      "note": "Each shipped surface names its own version and bumps it on its own tag prefix (.github/workflows): companion-v* (apps/native Tauri companion), decks-v* (apps/mixai MixAI Decks, must equal apps/mixai/src-tauri/tauri.conf.json version), live-v* (apps/live MixAI Live), native-v* (apps/native Capacitor mobile), extension-v* (apps/extension, must equal apps/extension/manifest.json version), server-v* (MMO Server Docker image), tv-v* (TV apps). The web app versions in apps/web/package.json (music-organizer) and the monorepo in the root package.json; husky apps/web/scripts/check-version.mjs, apps/extension/scripts/check-version.mjs and scripts/check-version-generic.mjs force the bump when files under them are staged. CHANGELOG.md records changes and @changesets/cli (.changeset/config.json) is wired for release notes; every surface ships through its own workflow and the web app deploys to Vercel/Cloud Run on push to main."
     }
   },
   "reporters": {

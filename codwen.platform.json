@@ -1,76 +1,112 @@
 {
   "$schema": "https://standard.codwen.com/schema/codwen.platform.json",
-  "$comment": "The product surface as structured facts. Delete the sections this project does not have - every field is optional and each facet reports only what it is missing. Run `codwen explain product.model` for the shape.",
+  "$comment": "The product surface as structured facts, derived from the repository on 2026-11-30. MixAI (ex 'MMO - Multi Media Organizer') is a self-hosted media suite: one MixAI Server (server/, Express 5 + Electron headless core, docs/adr/0002) and the MixAI clients (apps/web Next 16 PWA, apps/mixai MixAI Decks Tauri, apps/live MixAI Live, apps/native Tauri + Capacitor, the apps/tv-* shells, apps/extension MV3) plus the MixAI Gateway (apps/gateway Hono 4). Surfaces, hosts and the shared-path ownership come from apps/web/src/lib/host/products.ts (SHARED_PREFIXES, STUDIO_PREFIXES, the host-to-product map) and docs/adr/0013-product-family-and-domains.md. Identity is from apps/web/src/auth.ts (Auth.js v5 + Drizzle adapter; Google and GitHub always, Apple env-gated on AUTH_APPLE_ID) and the per-page gate (73 files under apps/web/src/app import auth(); pages without a session redirect to /login). Stores are read from the release-*.yml workflows. Sections with no evidence (roles, tenancy) were left out rather than invented. Every field is optional; run `codwen explain product.model` for the shape.",
   "surface": {
-    "public": ["/", "/pricing", "/docs", "/login"],
-    "private": ["/app/*", "/settings/*"],
-    "individual": ["/app/profile", "/app/sessions"],
-    "shared": ["/app/workspace/*"],
-    "classification": ["public", "internal", "personal"]
+    "public": ["/", "/login", "/privacy", "/get", "/status"],
+    "private": [
+      "/dashboard",
+      "/library",
+      "/playlists",
+      "/analysis",
+      "/drives",
+      "/scanner",
+      "/devices",
+      "/remote",
+      "/settings/*",
+      "/profile",
+      "/profiles/*",
+      "/generate",
+      "/training",
+      "/lora",
+      "/maestro",
+      "/voice-wizard",
+      "/visualizations",
+      "/recordings",
+      "/mixer",
+      "/daw",
+      "/editor",
+      "/plugins",
+      "/watch",
+      "/account",
+      "/media/*",
+      "/live",
+      "/dj"
+    ],
+    "individual": [
+      "/library",
+      "/playlists",
+      "/profile",
+      "/profiles/*",
+      "/recordings",
+      "/settings/*",
+      "/watch"
+    ],
+    "shared": ["/together", "/media/play/*"],
+    "classification": ["public", "internal", "personal", "shared"]
   },
   "identity": {
-    "methods": ["passkey", "password", "oidc"],
-    "providers": ["google", "github"],
-    "mfa": ["totp", "recovery-codes"],
-    "session": "httpOnly-cookie",
-    "recovery": "verified-email",
+    "methods": ["oauth"],
+    "providers": ["google", "github", "apple"],
+    "mfa": [],
+    "session": "Auth.js v5 (NextAuth) session cookie scoped to .mixai.ro so one sign-in covers every product host (apps/web/src/auth.ts; apps/web/src/lib/host/auth-cookies.ts)",
+    "recovery": null,
     "issuer": null
-  },
-  "roles": [
-    {
-      "key": "owner",
-      "label": "Owner",
-      "screens": ["*"],
-      "permissions": ["*"],
-      "enforcedBy": "server"
-    },
-    {
-      "key": "member",
-      "label": "Member",
-      "screens": ["/app/*"],
-      "permissions": ["read", "write"],
-      "enforcedBy": "server"
-    },
-    {
-      "key": "viewer",
-      "label": "Viewer",
-      "screens": ["/app/*"],
-      "permissions": ["read"],
-      "enforcedBy": "server"
-    }
-  ],
-  "tenancy": {
-    "model": "shared-schema",
-    "isolateBy": "organization_id",
-    "enforcedBy": ["app-query-helper"],
-    "leakTest": null
   },
   "domains": [
     {
-      "host": "app.example.com",
+      "host": "mixai.ro",
+      "purpose": "marketing",
+      "env": "prod",
+      "canonical": true,
+      "redirectFrom": ["www.mixai.ro"]
+    },
+    {
+      "host": "tv.mixai.ro",
       "purpose": "console",
       "env": "prod",
       "canonical": true
     },
     {
-      "host": "api.example.com",
-      "purpose": "api",
+      "host": "music.mixai.ro",
+      "purpose": "console",
       "env": "prod",
       "canonical": true
     },
     {
-      "host": "example.com",
-      "purpose": "marketing",
+      "host": "app.mixai.ro",
+      "purpose": "console",
+      "env": "prod",
+      "canonical": true
+    },
+    {
+      "host": "decks.mixai.ro",
+      "purpose": "download",
       "env": "prod",
       "canonical": true,
-      "redirectFrom": ["www.example.com"]
+      "redirectFrom": ["dj.mixai.ro"]
+    },
+    {
+      "host": "live.mixai.ro",
+      "purpose": "console",
+      "env": "prod",
+      "canonical": true
     }
   ],
-  "stores": [],
+  "stores": [
+    { "surface": "chrome", "store": "chrome-web-store", "listing": "apps/extension" },
+    { "surface": "firefox", "store": "firefox-amo", "listing": "apps/extension" },
+    { "surface": "windows", "store": "microsoft-store", "id": "DragosCatalin.MixAIDJ" },
+    { "surface": "android", "store": "play", "id": "ro.mixai.app" },
+    { "surface": "ios", "store": "app-store", "id": "ro.mixai.app" },
+    { "surface": "tizen-tv", "store": "samsung-tizen", "listing": "apps/tv-tizen", "id": "mXa1TvApp0" },
+    { "surface": "windows", "store": "github-releases", "id": "companion-v*" },
+    { "surface": "linux", "store": "github-releases", "id": "companion-v*" },
+    { "surface": "macos", "store": "github-releases", "id": "companion-v*" }
+  ],
   "routes": {
-    "manifest": null,
-    "convention": "filesystem app-router",
-    "protectedGlob": ["/app/**"],
+    "manifest": "server/openapi.yaml",
+    "convention": "filesystem app-router (apps/web/src/app); product hosts mount internal paths via apps/web/src/lib/host/products.ts",
+    "protectedGlob": ["/**"],
     "deepLinks": []
   }
 }
