@@ -9,3 +9,4 @@
 # Shell scripts run on Linux and macOS: LF in every checkout (core.autocrlf=true on Windows would write CRLF,
 # which fails with "bad interpreter: /bin/bash^M").
 *.sh text eol=lf
+*.ledger.jsonl merge=union

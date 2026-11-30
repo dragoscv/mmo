@@ -1,0 +1,21 @@
+{
+  "$schema": "https://codwen.com/schemas/ledger.schema.json",
+  "version": 1,
+  "ledgers": [
+    {
+      "id": "mmo",
+      "kind": "tracker",
+      "path": "docs/MMO.ledger.jsonl",
+      "views": [
+        {
+          "format": "csv",
+          "path": "docs/MMO.csv"
+        },
+        {
+          "format": "md",
+          "path": "docs/MMO.md"
+        }
+      ]
+    }
+  ]
+}
