@@ -1,0 +1,47 @@
+# Third-party notices
+
+The dependencies of this repository and the licence each one carries. Generated from
+`pnpm licenses list --json` across the workspace's projects (each keeps its own lockfile)
+on 2026-11-30, deduplicated by name@version: **1757 packages, 25 licence
+groups**. It is a snapshot of the lockfiles, so regenerate it when dependencies move:
+
+```bash
+pnpm -C apps/web licenses list --json   # per project; merge + dedupe as below
+```
+
+| licence | packages |
+| --- | --- |
+| `MIT` | 1157 |
+| `Unknown` | 331 |
+| `Apache-2.0` | 97 |
+| `ISC` | 78 |
+| `BSD-2-Clause` | 29 |
+| `BSD-3-Clause` | 18 |
+| `BlueOak-1.0.0` | 11 |
+| `MPL-2.0` | 9 |
+| `Unlicense` | 3 |
+| `Apache-2.0 OR MIT` | 3 |
+| `MIT-0` | 2 |
+| `CC-BY-4.0` | 2 |
+| `0BSD` | 2 |
+| `(MIT OR CC0-1.0)` | 2 |
+| `OFL-1.1` | 2 |
+| `MIT OR Apache-2.0` | 2 |
+| `LGPL-3.0` | 1 |
+| `Apache-2.0 AND LGPL-3.0-or-later` | 1 |
+| `Apache-2.0 AND MIT` | 1 |
+| `(AFL-2.1 OR BSD-3-Clause)` | 1 |
+| `CC0-1.0` | 1 |
+| `(WTFPL OR MIT)` | 1 |
+| `BSD` | 1 |
+| `(BSD-2-Clause OR MIT OR Apache-2.0)` | 1 |
+| `MIT AND ISC` | 1 |
+
+## What needs a second look
+
+- **Unknown** (40): better-sqlite3@12.9.0, bindings@1.5.0, bl@4.1.0, chownr@1.1.4, decompress-response@6.0.0, expand-template@2.0.3, file-uri-to-path@1.0.0, fs-constants@1.0.0, github-from-package@0.0.0, mimic-response@3.1.0, mkdirp-classic@0.5.3, napi-build-utils@2.0.0, …
+- **Copyleft / compound licences to review before redistribution:** @axe-core/playwright@4.13.0 (MPL-2.0), axe-core@4.11.4 (MPL-2.0), axe-core@4.13.0 (MPL-2.0), lightningcss@1.32.0 (MPL-2.0), lightningcss@1.33.0 (MPL-2.0), lightningcss-win32-x64-msvc@1.32.0 (MPL-2.0), lightningcss-win32-x64-msvc@1.33.0 (MPL-2.0), web-push@3.6.7 (MPL-2.0), @breezystack/lamejs@1.2.7 (LGPL-3.0), @img/sharp-win32-x64@0.35.4 (Apache-2.0 AND LGPL-3.0-or-later), …
+
+The project's own licence: the AGPL-3.0-only core (`LICENSE`, `server/`, `apps/web/`) and the
+MIT client SDK (`packages/sdk/LICENSE`) — see ADR-0007 and `COMMERCIAL-LICENSE.md`. The table
+above is the licence of the third-party code the project depends on.
