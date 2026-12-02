@@ -16,3 +16,8 @@ sharedWorkspaceLockfile: false
 autoInstallPeers: true
 minimumReleaseAge: 1440
 allowBuilds: {}
+
+overrides:
+  cross-spawn@7: '>=7.1.0 <8'
+  js-yaml@3: '>=3.15.2 <4'
+  js-yaml@4: '>=4.3.2 <5'
