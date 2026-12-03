@@ -6,3 +6,4 @@ soundfile>=0.12
 librosa>=0.10
 # XTTS / F5 / Fish are heavy and have conflicting deps. Pull them in
 # explicitly when the storage layer is wired.
+certifi>=2026.10.18

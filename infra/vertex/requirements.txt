@@ -4,4 +4,6 @@
 #
 # Bootstrap once per machine:
 #     pip install -r infra/vertex/requirements.txt
-google-cloud-aiplatform>=1.70.0
+google-cloud-aiplatform>=1.133.0
+certifi>=2026.10.18
+anyio>=4.14.2
