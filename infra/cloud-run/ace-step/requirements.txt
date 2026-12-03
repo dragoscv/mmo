@@ -3,3 +3,4 @@ gunicorn>=22.0
 google-cloud-storage>=2.18
 # ACE-Step pulls these transitively but we pin the loud-failures:
 # transformers, diffusers, accelerate come in via the git install.
+certifi>=2026.10.18
