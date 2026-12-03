@@ -1,4 +1,5 @@
 key,title,status,group,owner,priority,updated,notes
+DEP-ADV-2026-12,Advisory-uri >=7: lock-uri imbricate pnpm/npm/Cargo + Python,done,,,,2026-12-03T02:11:35.008Z,
 WP0-01,`packages/design-tokens` with typed OKLCH tokens + generator (CSS/JSON/Kotlin),done,,,,2026-11-30T14:59:15.621Z,
 WP0-02,"`packages/ui` on **Base UI** (D6) — 40+ primitives incl. DataTable (TanStack 9), Sidebar, BottomTabBar, AppShell, CommandDialog, shortcuts registry",done,,,,2026-11-30T14:59:15.623Z,
 WP0-03,"ThemeProvider v2: prefs store `mixai:prefs:v1`, migration from legacy keys, prehydrate script, `data-*` attrs, artwork accent",done,,,,2026-11-30T14:59:15.624Z,

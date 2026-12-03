@@ -433,3 +433,4 @@
 {"v":1,"id":"01M8PFF8EBNST9NGF66SXAB7G9","ts":"2026-11-30T14:59:16.043Z","by":"codwen-import","op":"add","key":"D13","set":{"title":"Extra recommendations","group":"all","notes":"all 7 in (WP9)","status":"done"},"hash":"ad4b740070608d5d"}
 {"v":1,"id":"01M8PFF8EDCCFZQKGWZEC0N4GS","ts":"2026-11-30T14:59:16.045Z","by":"codwen-import","op":"add","key":"D14","set":{"title":"Versioning","group":"all","notes":"major bump everywhere","status":"done"},"hash":"2f9f6930dea7811e"}
 {"v":1,"id":"01M8PFF8EFRKC9F7MCXGF8E74N","ts":"2026-11-30T14:59:16.047Z","by":"codwen-import","op":"add","key":"WP8-06","set":{"title":"ee81854n-critic pass","group":"agent","status":"todo"},"hash":"be806b4750c84728"}
+{"v":1,"id":"01M8WTQQZ08QK8MXRTA1ZR8AD3","ts":"2026-12-03T02:11:35.008Z","by":"vladu@DRAGOS","op":"add","key":"DEP-ADV-2026-12","set":{"title":"Advisory-uri >=7: lock-uri imbricate pnpm/npm/Cargo + Python","status":"done"},"hash":"fa0a7ad4417a75fc"}
