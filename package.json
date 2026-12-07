@@ -15,6 +15,7 @@
         "brand:check": "node scripts/brand-drift.mjs",
         "brand:test": "node --test brand/scripts/build.test.mjs",
         "brand:contrast": "node brand/scripts/contrast-gate.mjs brand/contrast-pairs.json",
+        "gate:rename-display": "node scripts/ci/check-rename-display.mjs",
         "hex:check": "node scripts/hex-gate.mjs",
         "i18n:check": "pnpm -C apps/web i18n:check && pnpm -C apps/extension i18n:check",
         "bundle:check": "pnpm -C apps/web bundle:check",

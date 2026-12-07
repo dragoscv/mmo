@@ -1,0 +1,28 @@
+{
+  "offenders": [
+    ".github/instructions/docs-tracker.instructions.md::codai",
+    ".github/instructions/media-home.instructions.md::codai",
+    "AGENTS.md::codai",
+    "NAVIGARE.md::codai",
+    "apps/ios/README.md::codai",
+    "apps/web/messages/en.json::codai",
+    "apps/web/messages/ro.json::codai",
+    "apps/web/src/lib/codai/client.ts::codai",
+    "apps/web/src/lib/codai/mgmt.test.ts::codai",
+    "apps/web/src/lib/codai/mgmt.ts::codai",
+    "apps/web/src/lib/maestro/model-resolver.ts::codai",
+    "docs/MMO.csv::Codai",
+    "docs/MMO.csv::codai",
+    "docs/arhitectura/README.md::codai",
+    "docs/arhitectura/ai-codai.md::codai",
+    "docs/concept/functionalitati.md::Codai",
+    "docs/decks/transitions.md::codai",
+    "docs/followups/apple-siwa-setup.md::codai",
+    "docs/followups/mixai-media-platform-plan.md::codai",
+    "docs/mixai-design-tracker.csv::Codai",
+    "docs/mixai-design-tracker.csv::codai",
+    "docs/mixai-design-tracker.md::Codai",
+    "docs/mixai-design-tracker.md::codai",
+    "packages/ai/src/providers/codai.ts::codai"
+  ]
+}
