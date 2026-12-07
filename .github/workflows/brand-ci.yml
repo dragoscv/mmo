@@ -68,3 +68,6 @@ jobs:
               run: node --test brand/scripts/build.test.mjs
             - name: Contrast (WCAG 2.2 AA) on the shipped colour pairs
               run: node brand/scripts/contrast-gate.mjs brand/contrast-pairs.json
+            # The retired brand term must not reappear as display copy anywhere new.
+            - name: Rename display ratchet (retired brand term)
+              run: node scripts/ci/check-rename-display.mjs
