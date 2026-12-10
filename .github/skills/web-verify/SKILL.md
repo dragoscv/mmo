@@ -51,7 +51,7 @@ and output interleaves) — write a script, run it hidden, read the log.
 - `Failed to type check` / TS1109 in `.next/dev/types/validator.ts` → a concurrent dev server truncated it;
   `Remove-Item -Recurse .next/dev/types` and rebuild.
 - `Cannot find module 'postgres'` (or `music-metadata`, `systeminformation`) with the package present → hollow
-  pnpm store; `pnpm add --ignore-workspace <pkg>@<locked>`; `pnpm install --frozen-lockfile` will NOT fix it.
+  pnpm store; `pnpm add <pkg>@<locked>`; `pnpm install --frozen-lockfile` will NOT fix it.
 - vitest jsdom `window.localStorage` undefined → inject an in-memory Storage; the `@vitest-environment` pragma is
   ignored (`environmentMatchGlobs` decides by `.test.ts` vs `.test.tsx`).
 - Only `RUN` printed then nothing → vitest was killed in the shared terminal; use the hidden process.

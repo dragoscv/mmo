@@ -47,6 +47,7 @@ shared terminal silently drops them.
 - `sdb shell 0 app_launcher -l | Select-String mXa1TvApp0` lists the app; `was_execute` brings it on screen.
 - Headless smoke without a TV: `.copilot-tmp/tizen-smoke.mjs` pattern (static server with a BACKSLASH root
   path + Playwright `executablePath` to `ms-playwright/chromium-*`).
+- Web inspector: `sdb -s <serial> shell 0 kill mXa1TvApp0` FIRST (`shell 0 debug <appid>` hangs while the app runs), then `debug` prints `port: P`; `sdb forward tcp:9333 tcp:P` (`cannot install forward listener` = Hyper-V excluded port), `was_execute`, `node .copilot-tmp/vt/cdp.mjs 9333 eval|shot`.
 
 ## Common failures (exact strings)
 - `install failed[118,-4] Load archive info fail` → MANIFEST problem (`required_version` too new, package id not

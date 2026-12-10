@@ -38,8 +38,8 @@ Reference implementations: `apps/mixai` (Vite + Tauri), `server/ui` (Vite render
      must come BEFORE the `@mmo/ui` directory alias.
    - Next: `turbopack.resolveAlias` with RELATIVE `./node_modules/<pkg>` (absolute Windows paths fail
      "windows imports are not implemented yet") + webpack alias for `build:webpack`; vitest `resolve.dedupe`.
-6. **Install peer deps inside the app**: `pnpm add --ignore-workspace react react-dom motion @base-ui/react lucide-react`
-   (server/ui: `pnpm add -D --ignore-workspace` in `server/`). Match the versions used by `packages/ui`.
+6. **Install peer deps inside the app**: `pnpm add react react-dom motion @base-ui/react lucide-react`
+   (server/ui: `pnpm add -D` in `server/`). Match the versions used by `packages/ui`.
 7. **Non-web surfaces**: Compose → `Tokens.*` from the generated `Tokens.kt`; vanilla HTML → `tokens.css`
    mirror (`tokens.plain.css`) with the same `data-*` attribute names; Tizen additionally needs the
    `@supports not (color: oklch(0 0 0))` sRGB block.

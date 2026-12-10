@@ -23,6 +23,7 @@ description: "MixAI TV for Samsung Tizen (Vite 8 + plugin-legacy, React 19, file
 - Vite 8 (rolldown): `manualChunks` OBJECT form is rejected (TS2769) → function form or
   `build.rolldownOptions.output.codeSplitting.groups`.
 - Release tag `tv-v*` (shared with Android). Version in `package.json` + `config.xml`.
+- 2.0 shell (WP16): keep-alive nav + rail + focus v2 + UI kit + data clients — contract in `apps/tv-tizen/docs/FOUNDATION.md` (screen signature `({ ctx, params }: ScreenProps<"route">)`). App version = vite define `__APP_VERSION__` from `package.json`; bump `package.json` + `config.xml` only.
 
 ## Commands (from `apps/tv-tizen`)
 - `pnpm dev` (13791) · `pnpm typecheck` · `pnpm build` (tsc + vite → `dist/`) ·
@@ -47,6 +48,8 @@ description: "MixAI TV for Samsung Tizen (Vite 8 + plugin-legacy, React 19, file
 - Tizen Studio installer: pass ONE dir to `--accept-license` and run `< nul` (it ends with "Press enter to exit").
 - E2E static server: root path must be a BACKSLASH Windows path or every file 404s (`startsWith(root)` check).
 - The integrated browser tool resolves `localhost` on the CLIENT machine → use host-side node + Playwright.
+- Web inspector: `sdb -s <serial> shell 0 kill mXa1TvApp0` FIRST (`shell 0 debug <appid>` hangs silently while the app runs), then `debug` prints `port: P`; `sdb forward tcp:9333 tcp:P` (`cannot install forward listener` = Hyper-V excluded port), `was_execute`, `node .copilot-tmp/vt/cdp.mjs 9333 eval|shot`.
+- `package-wgt.ps1 -Install` skipped the install on "already connected" before 2026-11-05 (fixed: installs via `tizen install -s <ip>:26101 -n MixAITV.wgt -- dist`); check for `install completed`.
 
 ## Verify
 - `pnpm typecheck; pnpm build` → `dist/index.html` + `index-legacy.js`, no `.css` asset expected.

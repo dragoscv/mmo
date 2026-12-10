@@ -42,7 +42,7 @@ description: "Drizzle + Postgres for apps/web: .env.local is PRODUCTION, migrati
 
 ## Gotchas
 - `pnpm install --frozen-lockfile` reporting "Already up to date" while `Cannot find module 'postgres'` →
-  hollow pnpm store entry; `pnpm add --ignore-workspace postgres@<locked>`.
+  hollow pnpm store entry; `pnpm add postgres@<locked>`.
 - `react-hooks/purity`: no `Date.now()` in server-component render — compute `now()` in SQL.
 - Drizzle Studio (`pnpm db:studio`) also opens PROD unless `--env` is redirected.
 

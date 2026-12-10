@@ -43,7 +43,7 @@ get killed or print only `RUN`.
    ```
    (`Start-Process pnpm dist:win -RedirectStandardOutput` produced zero output on this machine.)
 5. If `openapi:check` reports drift → skill `openapi-change`. If a route was added, `pnpm openapi:gen` and stage
-   `openapi.yaml`, `apps/tv-android/.../data/generated/Models.kt`, `packages/sdk/src/generated/mmo-server.d.ts`.
+   `openapi.yaml`, `apps/tv-android/core/.../data/generated/Models.kt`, `packages/sdk/src/generated/mmo-server.d.ts`.
 6. Bump `server/package.json` + `server/CHANGELOG.md` for user-visible changes (skill `release-bump`).
 
 ## Verify (report)
@@ -53,7 +53,7 @@ get killed or print only `RUN`.
 ## Common failures
 - `Could not detect abi for version 44.4.2` → `pnpm.overrides.node-abi ^4.35` missing.
 - `Cannot find package 'peek-readable'` → stale nested `file-type/node_modules/strtok3`; remove `node_modules`,
-  `pnpm install --frozen-lockfile --ignore-workspace`.
+  `pnpm install --frozen-lockfile`.
 - `no such column` in Subsonic tests → seed AFTER the server bootstrap creates the schema;
   `__setSubsonicDbForTests(sqlite)` + `vi.mock("../store")`.
 - `… registers GET /x but has no mount prefix in openapi-check.mjs MOUNTS` → add the new router file to `MOUNTS`.

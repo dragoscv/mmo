@@ -6,7 +6,7 @@ description: Add or change an MMO Server HTTP route while keeping the contract c
 # Change an API route (ADR-0004 contract chain, WP9-06)
 
 Chain: Express route (`server/src/**`) ↔ `server/openapi.yaml` (OpenAPI 3.1) ↔
-`apps/tv-android/app/src/main/java/ro/mixai/tv/data/generated/Models.kt` ↔ `packages/sdk/src/generated/mmo-server.d.ts`.
+`apps/tv-android/core/src/main/java/ro/mixai/tv/data/generated/Models.kt` ↔ `packages/sdk/src/generated/mmo-server.d.ts`.
 Generated files carry `GENERATED FILE - do not edit by hand`.
 
 ## Procedure
@@ -35,7 +35,7 @@ Generated files carry `GENERATED FILE - do not edit by hand`.
    Companion` collides with generated companion objects → name it `CompanionServer`.
 7. Tests: route test in `server/src/**/**.test.ts` (real `http.Server` on port 0, `vi.mock("../store")`,
    injectable router deps as in `pair/router.ts`); `pnpm -C packages/sdk test`; `pnpm -C packages/sdk typecheck`.
-8. Stage explicitly: `git add -- server/src/<files> server/openapi.yaml server/scripts/openapi-check.mjs packages/sdk/src/generated/mmo-server.d.ts apps/tv-android/app/src/main/java/ro/mixai/tv/data/generated/Models.kt`
+8. Stage explicitly: `git add -- server/src/<files> server/openapi.yaml server/scripts/openapi-check.mjs packages/sdk/src/generated/mmo-server.d.ts apps/tv-android/core/src/main/java/ro/mixai/tv/data/generated/Models.kt`
    (+ `server/package.json`, `server/CHANGELOG.md`). Media Home routes also need a tracker status update (WP10-07).
 
 ## Verify

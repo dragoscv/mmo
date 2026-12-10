@@ -1,12 +1,12 @@
 ---
 applyTo: "apps/native/**, apps/mixai/src-tauri/**, **/*.rs, **/Cargo.toml"
-description: "Tauri 2 (mixai DJ + native shell), Capacitor 8 Android, Rust audio crates: pinned versions, verify via hidden cargo/tauri"
+description: "Tauri 2 (MixAI Decks + native shell), Capacitor 8 Android, Rust audio crates: pinned versions, verify via hidden cargo/tauri"
 ---
 
 # Native surfaces — Tauri 2 / Capacitor 8 / Rust
 
 ## Scope
-- `apps/mixai` — MixAI DJ desktop: Tauri 2.11 + Vite 8 (port 14420, HMR 14421) + Rust crate `src-tauri/crates/mixai-core`
+- `apps/mixai` — MixAI Decks desktop: Tauri 2.11 + Vite 8 (port 14420, HMR 14421) + Rust crate `src-tauri/crates/mixai-core`
   (cpal, symphonia, rusqlite; `companion.rs` uses reqwest `.query()`).
 - `apps/native` — thin shell: Tauri 2 (`src-tauri/`) + Capacitor 8 Android (`android/`, appId `ro.mixai.app`,
   `webDir: dist`). `web/` is vanilla HTML using `tokens.css` (generated mirror).
@@ -30,6 +30,7 @@ description: "Tauri 2 (mixai DJ + native shell), Capacitor 8 Android, Rust audio
 - Labels default to RO (`Setări`, `Luminos`, `Plat`) — tests/regexes must match RO.
 - Release tags: `native-v*` (`native-release.yml`, matrix `pnpm tauri:build --target <rust_target>`).
   Version in `package.json` + `src-tauri/tauri.conf.json` + `Cargo.toml`.
+- cargo-deny licence gate: `apps/mixai/src-tauri/deny.toml` (GPL/AGPL banned, ADR-0014); CI `.github/workflows/decks-ci.yml`.
 
 ## Commands
 - mixai: `pnpm -C apps/mixai typecheck`, `build` (tsc + vite), `tauri:dev`, `tauri:build`, `tauri:icon`.

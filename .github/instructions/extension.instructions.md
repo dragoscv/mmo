@@ -18,7 +18,7 @@ description: "Browser extension (vanilla MV3): dual version bump, _locales parit
   `git status --porcelain vendor/` is non-empty after the refresh.
 - Deep link into the web app: `/download` accepts only `url`, `auto`, `tab`, `q`, `expanded` today (the
   `audio=1` param is ignored by web) — add web support before sending new params.
-- No lockfile churn: deps via `pnpm add --ignore-workspace` inside `apps/extension`; CI installs with
+- No lockfile churn: deps via `pnpm add` inside `apps/extension`; CI installs with
   `--no-frozen-lockfile` for this app only.
 - Release: tag `extension-v*` → `extension-release.yml`.
 

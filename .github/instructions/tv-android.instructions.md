@@ -10,7 +10,7 @@ description: "MixAI TV for Android/Google TV (Compose TV, Media3, AGP 9.4, Kotli
   targetSdk 36, minSdk 26. AGP 9 has BUILT-IN Kotlin: no `org.jetbrains.kotlin.android` plugin, no
   `kotlinOptions {}`; KGP pinned via root `buildscript { dependencies { classpath(libs.kotlin.gradle.plugin) } }`.
 - **Generated files — never edit by hand**: `app/src/main/java/ro/mixai/tv/ui/theme/Tokens.kt` (from
-  `pnpm tokens:build`) and `app/src/main/java/ro/mixai/tv/data/generated/Models.kt` (from
+  `pnpm tokens:build`) and `core/src/main/java/ro/mixai/tv/data/generated/Models.kt` (from
   `pnpm -C server openapi:gen`). A literal `Color(0xFF…)` outside `Tokens.kt` is a bug — use `Tokens.*`.
 - Web origin for sign-in is a build property: `-PmixaiOrigin=https://…` → `BuildConfig.MIXAI_ORIGIN`
   (`buildFeatures.buildConfig = true`). Device-code login (`data/DeviceAuth.kt`), Quick Connect pairing
@@ -20,6 +20,7 @@ description: "MixAI TV for Android/Google TV (Compose TV, Media3, AGP 9.4, Kotli
 - RO/EN strings in `res/values` + `values-ro`; locale override via `createConfigurationContext`
   (`MainActivity.LocalizedContent`).
 - Release: tag `tv-v*` → `tv-android-release.yml`. Bump `versionCode`/`versionName` in `app/build.gradle.kts`.
+- Modules: `:app` (Compose TV UI, `ro.mixai.tv`) depends on `:core` (Android library, namespace `ro.mixai.core`, packages still `ro.mixai.tv.data.*` + `ro.mixai.tv.player.MusicService`): API client, repositories, generated models, Settings (DataStore `mixai_tv`), HubClient, MusicService + its manifest entry/permissions. Core has no resources/R/BuildConfig: the host app sets `ClientIdentity.current` in `MixaiApp.onCreate` and passes `BuildConfig.MIXAI_ORIGIN` to `DeviceAuth(origin)`. `WatchNext`/`ProviderLauncher` are TV-only and stay in `:app`. Kotlin trap: nullable public props of core classes no longer smart-cast in :app (`Smart cast ... is impossible, because ... declared in different module`) → use `?.let`/`.orEmpty()`.
 
 ## Build — never in the shared terminal
 `gradlew.bat` in the shared pwsh dies at `Terminate batch job (Y/N)?` (a foreign Ctrl+C) and the stuck

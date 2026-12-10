@@ -8,7 +8,7 @@ Full guide: [`AGENTS.md`](../AGENTS.md). Path-scoped rules live in `.github/inst
   Electron shell + `dist/headless.js`) · `server/ui` Vite renderer · `apps/mixai` Tauri DJ · `apps/native`
   Tauri+Capacitor · `apps/tv-tizen`, `apps/tv-android` · `apps/extension` MV3 · `apps/gateway` Hono ·
   `packages/{design-tokens,ui,sdk,db,ai,…}` via tsconfig `paths`.
-- Per-app lockfiles (`shared-workspace-lockfile=false`): `pnpm add --ignore-workspace` **inside** the app.
+- Per-app `pnpm-workspace.yaml` (hoisted + `allowBuilds`): `pnpm add` **inside** the app.
 
 ## Commands
 - Typecheck/test: `pnpm -C <dir> typecheck` / `test`. Tokens: `pnpm tokens:build` (root).

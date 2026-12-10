@@ -21,7 +21,7 @@ Read `apps/web/AGENTS.md` (Next.js generated block, rewritten by `next dev`) bef
 - `/dev/ui` catalog is dev-only (404 in prod unless `MIXAI_DEV_UI=1`).
 - **Version bump**: any staged file under `apps/web/` requires `apps/web/package.json` `version` bumped
   (husky `check-version.mjs --staged`, CI `--base=origin/main`). Current major is 2.x.
-- Deps: `pnpm add --ignore-workspace <pkg>` INSIDE `apps/web`. Blocked at latest: TypeScript 5.9 (typescript-eslint
+- Deps: `pnpm add <pkg>` INSIDE `apps/web`. Blocked at latest: TypeScript 5.9 (typescript-eslint
   has no TS 7 API), ESLint 9 (eslint-plugin-react peer). Weekly retry noted in tracker §8.
 
 ## Commands (run from `apps/web`)
@@ -43,7 +43,7 @@ Read `apps/web/AGENTS.md` (Next.js generated block, rewritten by `next dev`) bef
   delete `.next/dev/types` and rebuild.
 - `Cannot find module 'postgres'` (or `music-metadata`, `systeminformation`) while the package exists →
   hollow `.pnpm/<pkg>@ver/node_modules/`; `pnpm install --frozen-lockfile` says "Already up to date" and does
-  NOT fix it. Run `pnpm add --ignore-workspace <pkg>@<locked-version>`.
+  NOT fix it. Run `pnpm add <pkg>@<locked-version>`.
 - vitest `environmentMatchGlobs`: `.test.ts` → node, `.test.tsx` → jsdom; the `// @vitest-environment` pragma
   is IGNORED. jsdom has no `window.localStorage` (opaque origin) → inject an in-memory Storage.
 - TS5097 `.ts` import-extension errors from `packages/*` in web tsc = another agent's WIP; filter, don't fix blind.

@@ -20,7 +20,7 @@ All three accept `--base=<ref>` for CI mode (diff vs `origin/main`).
 
 **Husky `.husky/commit-msg`** (WP13-04): `pnpm exec commitlint --edit "$1"` → `commitlint.config.mjs` (conventional,
 header ≤ 120, scope-enum is a warning). Root `prepare` runs `scripts/prepare-husky.cjs` (no-op when `CI`/`HUSKY=0`).
-Root deps install with `pnpm install --ignore-workspace` at the repo root. Full inventory: `docs/arhitectura/gates.md`.
+Root deps install with `pnpm install` at the repo root. Full inventory: `docs/arhitectura/gates.md`.
 
 **Workflows** (`.github/workflows/`):
 | File | Trigger | Does |
@@ -49,7 +49,7 @@ Not covered anywhere yet: tv-android/tv-tizen/mixai/native builds on PR (release
   outputs. "Configured" ≠ "fires" ≠ "has an effect".
 - Husky steps must be path-scoped (they run on every commit in a shared clone) and finish in seconds; anything
   slower belongs in CI. Use `git diff --cached --name-only`, never `git status` of the whole tree.
-- CI installs per app: `pnpm install --frozen-lockfile --ignore-workspace` with `cache-dependency-path` on
+- CI installs per app: `pnpm install --frozen-lockfile` with `cache-dependency-path` on
   that app's `pnpm-lock.yaml` (root install is broken). Node 22 for server/web jobs.
 - Never auto-update lockfiles in CI; never `pnpm install` at repo root.
 - Workflow files run on Linux: LF, no BOM (`bad interpreter: /bin/bash^M` otherwise). Validate with actionlint

@@ -40,7 +40,7 @@ curl.exe -s http://192.168.100.63:17899/pair/info
 - Compose keeps running the OLD image after `docker load` → the tar was `--output type=oci` (loses `repo:tag`).
   The script uses `type=docker,dest=` + `--force-recreate`; if you hand-roll, do the same.
 - 15-minute build → `npm_config_build_from_source` set; better-sqlite3 + audify ship arm64 prebuilds. Don't.
-- `ERR_PNPM_IGNORED_BUILDS` fatal → Dockerfile must pin `pnpm@10.0.0` via corepack; copy `.npmrc` (hoisted).
+- `ERR_PNPM_IGNORED_BUILDS` fatal → Dockerfile pins `pnpm@12.18.0` via corepack and copies server/pnpm-workspace.yaml (hoisted + allowBuilds).
 - `--config.optional=false` breaks the frozen lockfile (register-scheme git dep) — don't add it.
 - ssh timeouts / container restarts at random → Pi undervoltage, not software; needs the official 27 W PSU.
 - Unpaired 401 after first deploy → no `config.json` yet in `/srv/homepi/mmo`; pair from web (`/pair`) or set

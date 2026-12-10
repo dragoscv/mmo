@@ -1,6 +1,6 @@
 ---
 applyTo: "server/**"
-description: "MMO Server / Companion (Express 5, Electron 44 shell, headless Node 22, better-sqlite3 13, Vite renderer, OpenAPI contract)"
+description: "MMO Server / Companion (Express 5, Electron 44 shell, headless Node 24, better-sqlite3 13, Vite renderer, OpenAPI contract)"
 ---
 
 # server — MMO Server / Companion
@@ -14,7 +14,7 @@ description: "MMO Server / Companion (Express 5, Electron 44 shell, headless Nod
   `scripts/openapi-check.mjs` `MOUNTS` — a new router file MUST be added there or the check throws
   `… registers GET /x but has no mount prefix in openapi-check.mjs MOUNTS`.
 - Renderer: `server/ui/` (Vite 8 + React 19 on `@mmo/ui`; no own package.json — deps are server devDeps,
-  add with `pnpm add -D --ignore-workspace`). `pnpm ui:build` → `ui/dist` (gitignored), loaded by main.ts.
+  add with `pnpm add -D`). `pnpm ui:build` → `ui/dist` (gitignored), loaded by main.ts.
 - Media brain (tracker §10, WP10): `server/src/media/` owns TMDB/MOTN clients, SQLite cache, recs, progress.
   See `media-home.instructions.md`.
 - Casting: `server/src/cast/` (DLNA SSDP/SOAP dependency-free + Home Assistant bridge) under `/cast/*`.
@@ -23,7 +23,7 @@ description: "MMO Server / Companion (Express 5, Electron 44 shell, headless Nod
 - **Contract chain**: route change → `server/openapi.yaml` → `pnpm openapi:check` → `pnpm openapi:gen`
   (Kotlin `Models.kt` + `packages/sdk/src/generated/mmo-server.d.ts`). Commit spec + generated files together.
   Skill `openapi-change`.
-- Node 22 for everything in `server/` (native ABI: better-sqlite3 13 N-API prebuilds serve Electron 44 + Node 22).
+- Node 24 for everything in `server/` (better-sqlite3 13 is N-API: the same prebuilds serve Electron 44 and Node 24). Docker NODE_IMAGE=node:24-bookworm-slim.
 - Express 5 idioms: no `:id(\\d+)` regex → `router.param` guard; `/x/*` → `/x/*name` and the param is an
   ARRAY (`splatParam()` joins it); `req.body` is `undefined` without a parsed body (middleware restores `{}`).
   Type guards as `RequestHandler<Record<string,string>>` or `req.params.x` widens to `string | string[]`.
@@ -35,7 +35,7 @@ description: "MMO Server / Companion (Express 5, Electron 44 shell, headless Nod
   Verify: `Get-CimInstance Win32_Process | ? Name -match '^ff(mpeg|probe)'` must be empty after boot + `/video/scan`.
 - Versioning: bump `server/package.json` + `server/CHANGELOG.md` on user-visible change; release tags
   `companion-v*` (Electron installers) and `server-v*` (Docker image, `mmo-server-docker.yml`, context `server/`).
-- Docker: Dockerfile pins pnpm 10.0.0 via corepack; copy `.npmrc`; never set `npm_config_build_from_source`
+- Docker: Dockerfile pins pnpm 12.18.0 via corepack; copy `pnpm-workspace.yaml` (hoisted + allowBuilds); never set `npm_config_build_from_source`
   (arm64 prebuilds exist; compiling under QEMU costs 15 min). **Never build on the Raspberry Pi** — skill `pi-deploy`.
 
 ## Commands (from `server/`)
