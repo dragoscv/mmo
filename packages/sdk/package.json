@@ -21,8 +21,8 @@
     "gen:openapi": "pnpm --dir ../../server exec openapi-typescript openapi.yaml -o ../packages/sdk/src/generated/mmo-server.d.ts"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "vitest": "^5.0.1"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "openapi-fetch": "^0.17.0"
