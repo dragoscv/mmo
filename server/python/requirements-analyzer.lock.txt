@@ -17,7 +17,7 @@ decorator==5.3.1          # via librosa
 diffq==0.2.4 ; sys_platform != 'win32'  # via audio-separator
 diffq-fixed==0.2.4 ; sys_platform == 'win32'  # via audio-separator
 einops==0.8.2             # via audio-separator, beat-this, rotary-embedding-torch, -r requirements-analyzer.txt
-filelock==4.2.9           # via torch
+filelock==4.3.0           # via torch
 flatbuffers==25.12.19     # via onnxruntime
 fsspec==2026.9.0          # via torch
 idna==3.20                # via requests
