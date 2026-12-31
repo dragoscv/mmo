@@ -5,7 +5,7 @@ peft>=0.17.0
 transformers>=5.10.0
 accelerate==1.6.0
 diffusers>=0.38.0
-datasets==3.4.1
+datasets==5.0.1
 soundfile==0.13.1
 librosa==0.11.0
 pytorch_lightning>=2.6.6
