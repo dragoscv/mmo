@@ -2,6 +2,13 @@
 
 All notable changes to MixAI Server (Electron desktop app + local Express server; technical name `mmo-server`, called "MixAI Companion" up to 3.15) are recorded here. The web app (`/app`), the browser extension (`/apps/extension`) and the native shells (`/apps/native`) each have their own changelogs / release notes.
 
+## 3.17.2 — dependency advisories (2026-12-31 sweep)
+
+- Cleared this round of advisories with manifest-only changes: the dev **vite** pin moves above the 8.3.6 dev-server RCE (critical), and the **ws** 7/8, **js-yaml** 4, **fast-uri** 3 and **http-cache-semantics** floors move above their 2026-12 fixes (HIGH); the **tar** floor rises to 8.2.1.
+- Second pass (same sweep): `semver`, `qs`, `axios`, `music-metadata` and `vitest` floors also raised above their 2026-12 moderate advisories; `minimatch` 9/10 advisories only have an 11.x fix and are left for a deliberate major bump (both lockfiles); `basic-toml` in `crates/` is an informational "unmaintained" advisory with no fixed version.
+- Both install paths are covered: the pnpm overrides in `pnpm-workspace.yaml` and the npm overrides in `package.json` (the release job reinstalls with npm for the flat electron-builder tree), with the lockfiles regenerated for each.
+- No source changes.
+
 ## 3.17.1 — Docker image context and Pi deploy
 
 - `server/.dockerignore` keeps node_modules, build output, native targets, Python venvs, logs and `.env*` out of the image build context.
